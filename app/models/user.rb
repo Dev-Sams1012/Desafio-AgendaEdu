@@ -9,4 +9,11 @@ class User < ApplicationRecord
   validates :name, presence: true
   validates :email, presence: true, uniqueness: true # garante que o email seja único ( login )
   validates :role, presence: true
+
+  def teacher?
+    role == "teacher"
+  end
+  def responsible?
+    role == "responsible"
+  end
 end
