@@ -1,5 +1,10 @@
 Rails.application.routes.draw do
-  resources :students, only: [ :index, :show ]
+  resources :students, only: [ :index, :show ] do
+    collection do
+      get :ranking
+    end
+  end
+
   resources :achievements, only: [ :create, :destroy ]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
