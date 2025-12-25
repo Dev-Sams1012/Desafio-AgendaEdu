@@ -21,7 +21,7 @@ class AchievementsController < ApplicationController
   end
 
   def destroy
-    @achievement = Achievement.find(params[:id])
+    @achievement = Achievement.find_by(id: params[:id])
 
     if @achievement
       @achievement.destroy
