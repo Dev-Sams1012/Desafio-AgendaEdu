@@ -4,7 +4,7 @@ class AchievementsController < ApplicationController
     student = Student.find_by(id: achievement_params[:student_id])
 
     if !(teacher&.teacher?)
-      return render json: { error: "Professor não encontrado ou sem permissão." }, status: :not_found
+      return render json: { error: "Professor não encontrado ou usuário sem permissão." }, status: :not_found
     end
 
     if !student
@@ -25,7 +25,7 @@ class AchievementsController < ApplicationController
 
     if @achievement
       @achievement.destroy
-      render json: { message: "Conquista removida e pontos recalculados!" }, status: :ok
+      render json: { message: "Conquista removida e pontos recalculados." }, status: :ok
     else
       render json: { error: "Conquista não encontrada." }, status: :not_found
     end
