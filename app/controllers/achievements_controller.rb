@@ -31,6 +31,20 @@ class AchievementsController < ApplicationController
     end
   end
 
+  def update
+    @achievement = Achievement.find_by(id: params[:id])
+
+    if @achievement
+      if @achievement.update(achievement_params)
+        render json: @achievement, status: :ok
+      else
+        render json: { errors: @achievement.errors.full_messages }, status: :unprocessable_entity
+      end
+    else
+      render json: { error: "Conquista não encontrada." }, status: :not_found
+    end
+  end
+
   private
 
   def achievement_params
