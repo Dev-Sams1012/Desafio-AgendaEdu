@@ -4,6 +4,11 @@ class StudentsController < ApplicationController
     @students = Student.all
     render json: @students.as_json(except: [ :created_at, :updated_at ],
                                    methods: :total_points)
+
+    # apenas para mostrar que por padrão, o :seen é false
+    ""'render json: @students.as_json(except: [ :created_at, :updated_at ],
+                                      methods: :total_points,
+                                      include: { achievements: { except: [ :created_at, :updated_at, :student_id ] } })'""
   end
 
   # GET /students/x
@@ -11,6 +16,8 @@ class StudentsController < ApplicationController
     @student = Student.find_by(id: params[:id])
 
     if @student
+      # o responsável visualizou as conquistas, então marca todas como vistas
+      @student.achievements.update_all(seen: true)
       render json: @student.as_json(except: [ :created_at, :updated_at ],
                                     methods: :total_points,
                                     include: { achievements: { except: [ :created_at, :updated_at, :student_id ] } })

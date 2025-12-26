@@ -10,13 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_24_171523) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_26_150950) do
   create_table "achievements", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "message"
     t.string "name"
     t.integer "points"
-    t.boolean "seen"
+    t.boolean "seen", default: false
     t.integer "student_id", null: false
     t.integer "teacher_id"
     t.datetime "updated_at", null: false
