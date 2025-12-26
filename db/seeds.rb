@@ -145,12 +145,14 @@ Achievement.create!(
   teacher: teacher3
 )
 
-Achievement.create!(
+A = Achievement.create!(
   name: "Projetos de ciências",
   message: "Excelente apresentação no projeto de ciências",
   points: 14,
   student: student4,
   teacher: teacher1
 )
+
+A.update!(points: 15)
 
 puts "Seed finalizado com sucesso!"
