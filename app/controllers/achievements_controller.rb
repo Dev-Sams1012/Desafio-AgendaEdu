@@ -1,5 +1,6 @@
 class AchievementsController < ApplicationController
-  before_action :set_achievement, only: [ :destroy, :update ]
+  before_action :set_achievement, only: [ :destroy, :edit, :update ]
+  before_action :authorize_teacher, only: [ :new, :create, :destroy, :edit, :update ]
 
   def new
     @student = Student.find_by(id: params[:student_id])
@@ -10,17 +11,12 @@ class AchievementsController < ApplicationController
   def create
     @achievement = Achievement.new(achievement_params)
 
-    if current_user
-      @achievement.teacher_id = current_user.id
+    @achievement.teacher_id = current_user.id
 
-      if @achievement.save
-        redirect_to student_path(@achievement.student, user_id: current_user.id), notice: "Criado!"
-      else
-          erro = @achievement.errors.full_messages.join(", ")
-    redirect_to student_path(@achievement.student, user_id: current_user.id), alert: "Erro: #{erro}"
-      end
+    if @achievement.save
+      redirect_to student_path(@achievement.student, user_id: current_user.id), notice: "Criado com sucesso."
     else
-        redirect_to students_path, alert: "Usuário não identificado."
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -28,15 +24,19 @@ class AchievementsController < ApplicationController
   def destroy
     @student = @achievement.student
     @achievement.destroy
-    redirect_to student_path(@student, user_id: params[:user_id]), notice: "Conquista removida!"
+    redirect_to student_path(@student, user_id: params[:user_id]), notice: "Conquista removida."
+  end
+
+  def edit
+    @student = @achievement.student
   end
 
   # PATCH(PUT) /achievements/x
   def update
     if @achievement.update(achievement_params)
-      render json: @achievement, status: :ok
+      redirect_to student_path(@achievement.student, user_id: params[:user_id]), notice: "Conquista atualizada."
     else
-      render json: { errors: @achievement.errors.full_messages }, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -46,7 +46,17 @@ class AchievementsController < ApplicationController
     @achievement = Achievement.find_by(id: params[:id])
 
     if !(@achievement)
-      render json: { error: "Conquista não encontrada." }, status: :not_found and return
+      redirect_to students_path(user_id: params[:user_id]), alert: "Conquista não encontrada." and return
+    end
+  end
+
+  def authorize_teacher
+    if !(current_user&.teacher?)
+      redirect_to students_path(user_id: params[:user_id]), alert: "Usuário não identificado." and return
+    end
+
+    if @achievement && @achievement.teacher_id != current_user.id
+      redirect_to students_path(user_id: params[:user_id]), alert: "Acesso negado: esta conquista não é sua." and return
     end
   end
 
