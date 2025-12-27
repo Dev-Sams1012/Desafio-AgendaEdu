@@ -42,6 +42,7 @@
         <% if current_user&.responsible? %>
           <th>Professor</th>
         <% end %>
+        <th>Visto?</th>
         <th>Ações</th>
       </tr>
     </thead>
@@ -52,6 +53,7 @@
             <td><%= achievement.points %></td>
             <td><%= achievement.name %></td>
             <td><%= achievement.message %></td>
+            <td><%= achievement.seen %></td>
             <td>
                <%= button_to "Deletar", achievement_path(achievement, user_id: current_user.id), method: :delete, form: { data: { turbo_confirm: "Tem certeza?" } } %> <%= button_to "Editar", edit_achievement_path(achievement, user_id: current_user.id), method: :get, params: { user_id: params[:user_id] } %>
             </td>
@@ -60,9 +62,20 @@
             <td><%= achievement.name %></td>
             <td><%= achievement.message %></td>
             <td><%= achievement.teacher.name %></td>
+            <td><%= achievement.seen %></td>
+            <td>
+            <% if achievement.seen %>
+              Visto
+            <% else %>
+              <%= button_to "Marcar como visto", 
+                            mark_as_seen_achievement_path(id: achievement.id, user_id: current_user.id), 
+                            method: :patch %>
+            <% end %>
+          </td>
           <% end %>
         </tr>
       <% end %>
     </tbody>
 </table>
 
+<%= link_to "Voltar à Lista de Estudantes", students_path(user_id: params[:user_id]) %>

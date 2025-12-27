@@ -9,6 +9,10 @@ class Achievement < ApplicationRecord
   validate :user_must_be_teacher
   validate :student_must_exist
 
+  def mark_as_seen!
+    update(seen: true)
+  end
+
   private
   def user_must_be_teacher
     if !(teacher&.teacher?)

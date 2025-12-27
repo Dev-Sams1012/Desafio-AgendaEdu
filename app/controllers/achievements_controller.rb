@@ -1,5 +1,5 @@
 class AchievementsController < ApplicationController
-  before_action :set_achievement, only: [ :destroy, :edit, :update ]
+  before_action :set_achievement, only: [ :destroy, :edit, :update, :mark_as_seen ]
   before_action :authorize_teacher, only: [ :new, :create, :destroy, :edit, :update ]
 
   def new
@@ -38,6 +38,11 @@ class AchievementsController < ApplicationController
     else
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  def mark_as_seen
+    @achievement.mark_as_seen!
+    redirect_to student_path(@achievement.student, user_id: params[:user_id]), notice: "Conquista marcada como vista."
   end
 
   private
