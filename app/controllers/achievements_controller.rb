@@ -16,6 +16,7 @@ class AchievementsController < ApplicationController
     if @achievement.save
       redirect_to student_path(@achievement.student, user_id: current_user.id), notice: "Criado com sucesso."
     else
+      @student = @achievement.student
       render :new, status: :unprocessable_entity
     end
   end
@@ -33,9 +34,12 @@ class AchievementsController < ApplicationController
 
   # PATCH(PUT) /achievements/x
   def update
-    if @achievement.update(achievement_params)
+    params_with_reset = achievement_params.merge(seen: false)
+
+    if @achievement.update(params_with_reset)
       redirect_to student_path(@achievement.student, user_id: params[:user_id]), notice: "Conquista atualizada."
     else
+      @student = @achievement.student
       render :edit, status: :unprocessable_entity
     end
   end

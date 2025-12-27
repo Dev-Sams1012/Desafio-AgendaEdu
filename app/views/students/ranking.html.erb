@@ -1,4 +1,4 @@
-<h1>Ranking <%= @teacher ? "de Prof. #{@teacher.name}" : "Geral" %></h1>
+<h1>Ranking <%= @teacher ? "de #{@teacher.name}" : "Geral" %></h1>
 
 <table>
   <thead>
@@ -12,7 +12,7 @@
     <% @students.each_with_index do |student, index| %>
       <tr>
         <td><%= index + 1 %>º</td>
-        <td><%= link_to student.name, student_path(student) %></td>
+        <td><%= student.name %></td>
         <td><%= @teacher ? student.ranking_info(@teacher)[:points] : student.total_points %></td>
       </tr>
     <% end %>

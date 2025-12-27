@@ -3,14 +3,30 @@
   <%= f.hidden_field :student_id, value: @student.id %>
   <%= f.hidden_field :teacher_id, value: current_user.id %>
 
+  <p>
   <%= f.label :points, "Pontos" %>
+  </p>
+
+  <p>
   <%= f.number_field :points %>
+  </p>
 
+  <p>
   <%= f.label :name, "Nome da Conquista" %>
-  <%= f.text_field :name %>
+  </p>
 
+  <p>
+  <%= f.text_field :name %>
+  </p>
+
+  <p>
   <%= f.label :message, "Descrição" %>
+  </p>
+
+  <p>
   <%= f.text_field :message %>
+  </p>
 
   <%= f.submit "Salvar Conquista" %>
+  <%= link_to "Cancelar", student_path(@student, user_id: current_user.id), class: "button" %>
 <% end %>

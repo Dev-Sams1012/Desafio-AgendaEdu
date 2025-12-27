@@ -1,13 +1,28 @@
 <h1>Editar Conquista de <%= current_user.name %> para <%= @student.name %></h1>
 <%= form_with(model: @achievement, url: achievement_path(@achievement, user_id: current_user.id), local: true) do |f| %>
+  <p>
   <%= f.label :points, "Pontos" %>
+  </p>
+
+  <p>
   <%= f.number_field :points %>
+  </p>
 
+  <p>
   <%= f.label :name, "Nome da Conquista" %>
-  <%= f.text_field :name %>
+  </p>
 
+  <p>
+  <%= f.text_field :name %>
+  </p>
+
+  <p>
   <%= f.label :message, "Descrição" %>
+  </p>
+
+  <p>
   <%= f.text_field :message %>
+  </p>
 
   <%= f.submit "Salvar Alteração" %>
   <%= link_to "Cancelar", student_path(@student, user_id: current_user.id), class: "button" %>
