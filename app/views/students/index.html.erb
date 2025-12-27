@@ -1,3 +1,28 @@
+<h1>Identificação de Usuário</h1>
+
+<div>
+  <%= form_with url: students_path, method: :get, local: true do |f| %>
+    <label for="user_id"><strong>Identificar Usuário (ID):</strong></label>
+    <%= f.number_field :user_id, value: params[:user_id], placeholder: "Digite o ID do usuário..." %>
+    <%= f.submit "Entrar" %>
+  <% end %>
+
+  <% if current_user %>
+    <p>
+      Logado como: <strong><%= current_user.name %></strong> 
+      (Papel: <span><%= current_user.role %></span>)
+    </p>
+    
+    <% if current_user&.teacher? %>
+       <div>Você tem permissão de Professor.</div>
+    <% else %>
+       <div>Você está acessando como Responsável.</div>
+    <% end %>
+  <% else %>
+    <strong>Nenhum usuário identificado. Digite um ID válido.</strong>
+  <% end %>
+</div>
+
 <h1>Estudantes</h1>
 
 <table>
@@ -5,7 +30,7 @@
       <tr>
         <th>Estudante</th>
         <th>Pontuação Total</th>
-        <th>Ações</th>
+        <th>Visualizar</th>
       </tr>
     </thead>
     <tbody>
@@ -16,7 +41,7 @@
             <strong><%= student.total_points %></strong>
           </td>
           <td>
-            <%= link_to 'Ver Perfil', student_path(student) %>
+            <%= link_to 'Ver Perfil', student_path(student, user_id: params[:user_id]) %>
           </td>
         </tr>
       <% end %>

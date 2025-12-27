@@ -3,12 +3,18 @@ class StudentsController < ApplicationController
   before_action :set_teacher, only: :ranking
   # GET /students
   def index
-    @students = Student.all
+    if current_user&.teacher?
+      @students = Student.all
+    else
+      @students = Student.where(user_id: current_user&.id)
+    end
   end
 
   # GET /students/x
   def show
-      @student.achievements.update_all(seen: true)
+    if !(authentic?)
+      redirect_to students_path, alert: "Acesso negado. Identifique-se primeiro." and return
+    end
   end
 
   # GET /students/ranking?teacher_id=x
