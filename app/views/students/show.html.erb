@@ -1,24 +1,68 @@
+<h1>Identificação de Usuário</h1>
+
+<div>
+  <%= form_with url: student_path, method: :get, local: true do |f| %>
+    <label for="user_id"><strong>Identificar Usuário (ID):</strong></label>
+    <%= f.number_field :user_id, value: params[:user_id], placeholder: "Digite o ID do usuário..." %>
+    <%= f.submit "Entrar" %>
+  <% end %>
+
+  <% if current_user %>
+    <p>
+      Logado como: <strong><%= current_user.name %></strong> 
+      (Papel: <span><%= current_user.role %></span>)
+    </p>
+    
+    <% if current_user&.teacher? %>
+       <div>Você tem permissão de Professor.</div>
+    <% else %>
+       <div>Você está acessando como Responsável.</div>
+    <% end %>
+  <% else %>
+    <strong>Nenhum usuário identificado. Digite um ID válido.</strong>
+  <% end %>
+</div>
+
 <h1>Estudante: <%= @student.name%></h1>
 
 <p>Pontuação Total: <strong><%= @student.total_points %></strong></p>
 
 <h2>Conquistas</h2>
 
+<% if current_user&.teacher? %>
+  <%= button_to "Nova Conquista", new_achievement_path, method: :get, params: { student_id: @student.id, user_id: current_user&.id } %>
+<% end %>
+
 <table>
     <thead>
       <tr>
         <th>Pontuação</th>
+        <th>Nome</th>
         <th>Descrição</th>
-        <th>Professor</th>
+        <% if current_user&.responsible? %>
+          <th>Professor</th>
+        <% end %>
+        <th>Ações</th>
       </tr>
     </thead>
     <tbody>
       <% @student.achievements.each do |achievement| %>
         <tr>
-          <td><%= achievement.points %></td>
-          <td><%= achievement.message %></td>
-          <td><%= achievement.teacher.name %></td>
+          <% if current_user&.teacher? && achievement.teacher == current_user %> 
+            <td><%= achievement.points %></td>
+            <td><%= achievement.name %></td>
+            <td><%= achievement.message %></td>
+            <td>
+               <%= button_to "Deletar", achievement_path(achievement, user_id: current_user.id), method: :delete, form: { data: { turbo_confirm: "Tem certeza?" } } %>
+            </td>
+          <% elsif current_user&.responsible? && @student.user == current_user %>
+            <td><%= achievement.points %></td>
+            <td><%= achievement.name %></td>
+            <td><%= achievement.message %></td>
+            <td><%= achievement.teacher.name %></td>
+          <% end %>
         </tr>
       <% end %>
     </tbody>
 </table>
+

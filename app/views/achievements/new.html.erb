@@ -1,0 +1,18 @@
+<% if current_user&.teacher? %>
+  <h1>Nova Conquista de <%= current_user.name %> para <%= @student.name %></h1>
+  <%= form_with(model: @achievement, url: achievements_path(user_id: current_user.id), local: true) do |f| %>
+    <%= f.hidden_field :student_id, value: @student.id %>
+    <%= f.hidden_field :teacher_id, value: current_user.id %>
+
+    <%= f.label :points, "Pontos" %>
+    <%= f.number_field :points %>
+
+    <%= f.label :name, "Nome da Conquista" %>
+    <%= f.text_field :name %>
+
+    <%= f.label :message, "Descrição" %>
+    <%= f.text_field :message %>
+
+    <%= f.submit "Salvar Conquista" %>
+  <% end %>
+<% end %>

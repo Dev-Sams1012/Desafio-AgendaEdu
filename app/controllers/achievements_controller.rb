@@ -1,21 +1,34 @@
 class AchievementsController < ApplicationController
   before_action :set_achievement, only: [ :destroy, :update ]
 
+  def new
+    @student = Student.find_by(id: params[:student_id])
+    @achievement = @student.achievements.build
+  end
+
   # POST /achievements
   def create
     @achievement = Achievement.new(achievement_params)
 
-    if @achievement.save
-        render json: @achievement, status: :created
+    if current_user
+      @achievement.teacher_id = current_user.id
+
+      if @achievement.save
+        redirect_to student_path(@achievement.student, user_id: current_user.id), notice: "Criado!"
+      else
+          erro = @achievement.errors.full_messages.join(", ")
+    redirect_to student_path(@achievement.student, user_id: current_user.id), alert: "Erro: #{erro}"
+      end
     else
-        render json: { errors: @achievement.errors.full_messages }, status: :unprocessable_entity
+        redirect_to students_path, alert: "Usuário não identificado."
     end
   end
 
   # DELETE /achievements/x
   def destroy
-      @achievement.destroy
-      render json: { message: "Conquista removida e pontos recalculados." }, status: :ok
+    @student = @achievement.student
+    @achievement.destroy
+    redirect_to student_path(@student, user_id: params[:user_id]), notice: "Conquista removida!"
   end
 
   # PATCH(PUT) /achievements/x
