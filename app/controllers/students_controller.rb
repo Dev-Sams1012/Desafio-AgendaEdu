@@ -4,17 +4,11 @@ class StudentsController < ApplicationController
   # GET /students
   def index
     @students = Student.all
-    render json: @students.map { |s| s.profile_data }
-
-    # apenas para mostrar que por padrão, o :seen é false
-    # render json: @students.map { |s| s.profile_data_with_achievements }
   end
 
   # GET /students/x
   def show
-      # o responsável visualizou as conquistas, então marca todas como vistas
       @student.achievements.update_all(seen: true)
-      render json: @student.profile_data_with_achievements
   end
 
   # GET /students/ranking?teacher_id=x
@@ -22,11 +16,9 @@ class StudentsController < ApplicationController
     if params[:teacher_id].present?
       # ranking do professor específico
       @students = Student.ranked_by_teacher(@teacher)
-      render json: @students.map { |s| s.ranking_info(@teacher) }
     else
       # ranking geral
       @students = Student.ranked_overall
-      render json: @students.map { |s| s.ranking_info }
     end
   end
 
@@ -36,7 +28,7 @@ class StudentsController < ApplicationController
     @student = Student.find_by(id: params[:id])
 
     if !(@student)
-      render json: { error: "Estudante não encontrado." }, status: :not_found and return
+      redirect_to students_path, alert: "Estudante não encontrado." and return
     end
   end
 
@@ -45,7 +37,7 @@ class StudentsController < ApplicationController
       @teacher = User.find_by(id: params[:teacher_id])
 
       if !(@teacher&.teacher?)
-        render json: { error: "Professor não encontrado ou usuário sem permissão." }, status: :not_found and return
+        redirect_to ranking_students_path, alert: "Professor não encontrado ou usuário sem permissão." and return
       end
     end
   end

@@ -1,2 +1,24 @@
-<h1>Students#show</h1>
-<p>Find me in app/views/students/show.html.erb</p>
+<h1>Estudante: <%= @student.name%></h1>
+
+<p>Pontuação Total: <strong><%= @student.total_points %></strong></p>
+
+<h2>Conquistas</h2>
+
+<table>
+    <thead>
+      <tr>
+        <th>Pontuação</th>
+        <th>Descrição</th>
+        <th>Professor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @student.achievements.each do |achievement| %>
+        <tr>
+          <td><%= achievement.points %></td>
+          <td><%= achievement.message %></td>
+          <td><%= achievement.teacher.name %></td>
+        </tr>
+      <% end %>
+    </tbody>
+</table>

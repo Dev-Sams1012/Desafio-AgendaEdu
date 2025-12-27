@@ -1,2 +1,24 @@
-<h1>Students#index</h1>
-<p>Find me in app/views/students/index.html.erb</p>
+<h1>Estudantes</h1>
+
+<table>
+    <thead>
+      <tr>
+        <th>Estudante</th>
+        <th>Pontuação Total</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @students.each do |student| %>
+        <tr>
+          <td><%= student.name %></td>
+          <td>
+            <strong><%= student.total_points %></strong>
+          </td>
+          <td>
+            <%= link_to 'Ver Perfil', student_path(student) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+</table>
