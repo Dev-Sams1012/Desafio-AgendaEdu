@@ -17,9 +17,9 @@ class StudentsController < ApplicationController
     end
   end
 
-  # GET /students/ranking?teacher_id=x
+  # GET /students/ranking?user_id=x
   def ranking
-    if params[:teacher_id].present?
+    if params[:user_id].present?
       # ranking do professor específico
       @students = Student.ranked_by_teacher(@teacher)
     else
@@ -39,11 +39,10 @@ class StudentsController < ApplicationController
   end
 
   def set_teacher
-    if params[:teacher_id].present?
-      @teacher = User.find_by(id: params[:teacher_id])
-
-      if !(@teacher&.teacher?)
-        redirect_to ranking_students_path, alert: "Professor não encontrado ou usuário sem permissão." and return
+    if params[:user_id].present?
+      user = User.find_by(id: params[:user_id])
+      if user&.teacher?
+        @teacher = user
       end
     end
   end

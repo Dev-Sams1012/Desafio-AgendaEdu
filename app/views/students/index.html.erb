@@ -47,3 +47,5 @@
       <% end %>
     </tbody>
 </table>
+
+<%= link_to "Ver Ranking Específico", ranking_students_path(user_id: params[:user_id]) if current_user&.teacher? %>
