@@ -22,3 +22,5 @@
 <%= link_to "Ver Ranking Geral", ranking_students_path if @teacher %>
 
 <%= link_to "Voltar à Lista de Estudantes", students_path(user_id: params[:user_id]) %>
+
+<%= link_to "Ver em JSON", ranking_students_path(user_id: params[:user_id], format: :json) %>

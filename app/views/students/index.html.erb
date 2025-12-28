@@ -41,7 +41,7 @@
             <strong><%= student.total_points %></strong>
           </td>
           <td>
-            <%= link_to 'Ver Perfil', student_path(student, user_id: params[:user_id]) %>
+            <%= link_to "Ver Perfil", student_path(student, user_id: params[:user_id]) %>
           </td>
         </tr>
       <% end %>
@@ -49,3 +49,5 @@
 </table>
 
 <%= link_to "Ver Ranking Específico", ranking_students_path(user_id: params[:user_id]) if current_user&.teacher? %>
+
+<%= link_to "Ver em JSON", students_path(user_id: params[:user_id], format: :json) %>
