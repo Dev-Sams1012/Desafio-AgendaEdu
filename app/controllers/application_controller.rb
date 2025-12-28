@@ -5,19 +5,35 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
+  before_action :set_current_user
+
   helper_method :current_user
 
   def current_user
-    if @current_user
-      @current_user
-    else
-      if params[:user_id]
-        @current_user = User.find_by(id: params[:user_id])
-      end
+    @current_user
+  end
+
+  private
+
+  def set_current_user
+    if params[:user_id].present?
+      @current_user = User.find_by(id: params[:user_id])
     end
   end
 
-  def authentic?
-    current_user && (current_user.responsible? || current_user.teacher?)
+  def require_user
+    if current_user
+      return
+    end
+
+    respond_to do |format|
+      format.html do
+        redirect_to students_path, alert: "Você precisa se identificar."
+      end
+
+      format.json do
+        render json: { error: "Usuário não autenticado" }, status: :unauthorized
+      end
+    end
   end
 end
